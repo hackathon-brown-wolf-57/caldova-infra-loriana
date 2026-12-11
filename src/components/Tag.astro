@@ -1,7 +1,7 @@
 ---
 interface Props {
     /** Visual color of the tag. */
-    color?: "blue" | "slate" | "green" | "amber" | "red";
+    color?: "blue" | "slate" | "green" | "amber" | "red" | "teal";
     /** Optional test id passthrough. */
     "data-testid"?: string;
 }
@@ -14,6 +14,7 @@ const colors: Record<NonNullable<Props["color"]>, string> = {
     green: "bg-green-500/15 text-green-300 border border-green-500/30",
     amber: "bg-amber-500/15 text-amber-300 border border-amber-500/30",
     red: "bg-red-500/15 text-red-300 border border-red-500/30",
+    teal: "bg-teal-500/15 text-teal-300 border border-teal-500/30",
 };
 ---
 

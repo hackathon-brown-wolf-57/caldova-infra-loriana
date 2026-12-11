@@ -30,6 +30,13 @@ const { asset } = Astro.props;
             <Tag color="blue" data-testid="asset-type">{asset.type}</Tag>
             <Tag color={statusTagColor(asset.status)} data-testid="asset-status">{asset.status}</Tag>
             {asset.vital && <Tag color="slate">Vital</Tag>}
+            <Tag color="teal" data-testid="asset-location">
+                <svg class="mr-1 h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+                {asset.location}
+            </Tag>
         </div>
 
         <p class="text-slate-400 mb-4 text-sm line-clamp-3" data-testid="asset-summary">

@@ -31,14 +31,14 @@ test.describe('Monitored assets listing', () => {
         { name: 'Noordhaven Tunnel', location: 'Rotterdam, Zuid-Holland' },
         { name: 'Spoorhaven Lift Bridge', location: 'Leiden, Zuid-Holland' },
     ]) {
-        test(`keeps ${name} location on details, not starter cards`, async ({ page }) => {
+        test(`shows ${name} location on the card and details`, async ({ page }) => {
             await page.goto('/');
             const card = page.getByTestId('asset-card').filter({
                 has: page.getByRole('heading', { name, exact: true }),
             });
 
             await expect(card).toBeVisible();
-            await expect(card.getByText(location, { exact: true })).toHaveCount(0);
+            await expect(card.getByTestId('asset-location')).toHaveText(location);
             await card.click();
             await expect(page.getByText(location, { exact: true })).toBeVisible();
         });
